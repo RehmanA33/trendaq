@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/*
+ * One small system for the whole app.
+ *   Type:    xs 12 (labels, meta) · sm 14 (body) · base 15 · lg 16 · xl 20 · 2xl 26 (hero)
+ *   Weight:  400 body · 500 labels/values · 600 headings & key numbers. No 700.
+ *   Spacing: 4px grid. Panels pad 16px (px-4). Sections stack with py-4.
+ *   Color:   light theme. White cards on a grey canvas, near-black text,
+ *            one navy accent for headings/active/primary; green/red only mean buy/sell or profit/loss.
+ *   Hierarchy in a card: heading 15 semibold navy → row title 14 medium → body 14 muted → meta 12 faint.
+ */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 21px;
+  --text-base: 15px;
+  --text-base--line-height: 22px;
+  --text-lg: 16px;
+  --text-lg--line-height: 24px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 26px;
+  --text-2xl--line-height: 32px;
+
+  --color-bg: #ffffff;
+  --color-panel: #ffffff;
+  --color-raised: #f4f4f6;
+  --color-hover: #ececf0;
+  --color-line: #e8e8ec;
+  --color-line-strong: #d5d5dc;
+  --color-fg: #111116;
+  --color-muted: #4f4f5a;
+  --color-faint: #80808b;
+  --color-buy: #0f9d6e;
+  --color-sell: #e0414f;
+  --color-gold: #b98500;
+  --color-warn: #c2770a;
+  --color-info: #2563eb;
+  /* The one brand colour: section headings, active tabs, primary actions. */
+  --color-accent: #1e3a8a;
+  --color-accent-soft: #eef2fb;
+  /* Grey canvas behind white cards, so sections read as separate groups. */
+  --color-canvas: #f4f5f8;
+
+  --animate-in: in 0.16s ease-out;
+  --animate-sheet: sheet 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-up: up 0.24s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+}
+@keyframes sheet {
+  from { transform: translateX(100%); }
+}
+@keyframes up {
+  from { transform: translateY(100%); }
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 21px;
+    font-feature-settings: "cv11", "ss01", "ss03";
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  input, select, textarea { color-scheme: light; }
+  input[type="number"]::-webkit-inner-spin-button { display: none; }
+  ::selection { background: rgb(37 99 235 / 0.15); }
+  * { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
+  button { cursor: pointer; }
+  /* No outline boxes; tabs show an underline and fields show a brighter border on focus. */
+  :focus, :focus-visible { outline: none; }
+}
+
+@utility num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@keyframes tick-up { from { color: var(--color-buy); } }
+@keyframes tick-down { from { color: var(--color-sell); } }
+.tick-up { animation: tick-up 0.8s ease-out; }
+.tick-down { animation: tick-down 0.8s ease-out; }
