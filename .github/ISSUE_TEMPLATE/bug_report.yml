@@ -1,0 +1,59 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! **Never paste API keys, secret keys, passwords or account numbers here.**
+        Security problems: use a private [security advisory](https://github.com/RehmanA33/trendaq/security/advisories/new) instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. See error ...
+    validations:
+      required: true
+  - type: dropdown
+    id: setup
+    attributes:
+      label: How do you run Trendaq?
+      options:
+        - Docker Compose
+        - Local development (uvicorn + npm run dev)
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: account
+    attributes:
+      label: Exness account type
+      options:
+        - Demo
+        - Real
+        - Not related to an account
+  - type: input
+    id: version
+    attributes:
+      label: Commit or date of your copy
+      placeholder: "git rev-parse --short HEAD"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: "Output of `docker compose logs app --tail 100` (remove anything private)."
+      render: text
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or anything else

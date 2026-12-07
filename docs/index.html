@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trendaq user manual: open-source AI trading terminal for Exness</title>
+<meta name="description" content="Install and use Trendaq, a free open-source, self-hosted AI trading terminal for Exness accounts (Exness Trader API, ICT / SMC analysis with Groq or OpenRouter).">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #0b0b0e; --panel: #131318; --raised: #1a1a21; --line: #26262f;
+    --fg: #f4f4f5; --muted: #a1a1aa; --faint: #71717a;
+    --accent: #4ade80; --buy: #22c55e; --sell: #ef4444; --warn: #f59e0b;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, pre, kbd { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 13px; }
+  code { background: var(--raised); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+  pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; line-height: 1.5; }
+  pre code { background: none; border: 0; padding: 0; }
+  kbd { background: var(--raised); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 1px 6px; }
+  .layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); max-width: 1180px; margin: 0 auto; }
+  nav { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 24px 18px; border-right: 1px solid var(--line); }
+  nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--fg); margin-bottom: 20px; }
+  nav .brand img { width: 30px; height: 30px; }
+  nav ol { list-style: none; margin: 0; padding: 0; }
+  nav li a { display: block; padding: 5px 10px; border-radius: 6px; color: var(--muted); font-size: 14px; }
+  nav li a:hover { background: var(--raised); color: var(--fg); text-decoration: none; }
+  nav .gh + .gh { margin-top: 8px; }
+  nav .gh { display: block; margin-top: 20px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; text-align: center; color: var(--fg); font-size: 14px; }
+  main { padding: 36px 44px 80px; min-width: 0; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 10px; letter-spacing: -0.02em; }
+  h2 { font-size: 23px; margin: 52px 0 12px; padding-top: 12px; border-top: 1px solid var(--line); letter-spacing: -0.01em; }
+  h3 { font-size: 17px; margin: 26px 0 8px; }
+  p, li { color: #d4d4d8; }
+  .lead { font-size: 17px; color: var(--muted); max-width: 720px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 8px; }
+  .btn { display: inline-block; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--line); color: var(--fg); font-weight: 600; font-size: 14px; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #052e12; }
+  .btn:hover { text-decoration: none; filter: brightness(1.1); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 18px 0; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .card b { display: block; margin-bottom: 4px; color: var(--fg); }
+  .card span { color: var(--muted); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  figure { margin: 18px 0; }
+  figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+  figcaption { color: var(--faint); font-size: 13px; margin-top: 6px; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 860px) { .shots { grid-template-columns: 1fr; } }
+  .note { border-left: 3px solid var(--accent); background: var(--panel); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+  .note.warn { border-color: var(--warn); }
+  .note.danger { border-color: var(--sell); }
+  ol.steps { padding-left: 22px; }
+  ol.steps li { margin: 6px 0; }
+  .pill { display: inline-block; padding: 0 7px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .buy { background: rgba(34,197,94,.15); color: var(--buy); }
+  .sell { background: rgba(239,68,68,.15); color: var(--sell); }
+  .wait { background: rgba(245,158,11,.15); color: var(--warn); }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 8px 0; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details p { margin: 8px 0 2px; }
+  footer { margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--faint); font-size: 13px; }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    nav { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+    nav ol { display: flex; flex-wrap: wrap; gap: 2px; }
+    main { padding: 24px 18px 60px; }
+    h1 { font-size: 27px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <a class="brand" href="#top"><img src="logo.svg" alt="">Trendaq</a>
+  <ol>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#requirements">What you need</a></li>
+    <li><a href="#install">Install (Docker)</a></li>
+    <li><a href="#config">Configuration</a></li>
+    <li><a href="#first-login">First login</a></li>
+    <li><a href="#exness">Add an Exness account</a></li>
+    <li><a href="#ai-key">AI key and model</a></li>
+    <li><a href="#terminal">The terminal</a></li>
+    <li><a href="#orders">Placing orders</a></li>
+    <li><a href="#positions">Positions and history</a></li>
+    <li><a href="#ai-panel">AI analysis panel</a></li>
+    <li><a href="#auto">Auto analysis</a></li>
+    <li><a href="#update">Update and backup</a></li>
+    <li><a href="#dev">Local development</a></li>
+    <li><a href="#faq">FAQ and troubleshooting</a></li>
+    <li><a href="#disclaimer">Disclaimer</a></li>
+  </ol>
+  <a class="gh" href="demo/">▶ Live demo</a>
+  <a class="gh" href="https://github.com/RehmanA33/trendaq">★ GitHub repository</a>
+</nav>
+
+<main id="top">
+<h1>Trendaq user manual</h1>
+<p class="lead">Trendaq is a free, open-source and self-hosted AI trading terminal for Exness accounts. You trade from the
+browser through the official Exness Trader API (no MetaTrader install), and an AI reads the market with ICT / Smart Money
+Concepts and gives a clear trade plan, using your own free Groq or OpenRouter key.</p>
+<div class="buttons">
+  <a class="btn primary" href="demo/">Try the live demo</a>
+  <a class="btn" href="#install">Install it</a>
+  <a class="btn" href="https://github.com/RehmanA33/trendaq">View on GitHub</a>
+</div>
+<figure><img src="img/terminal.png" alt="Trendaq terminal with chart, order panel and AI signal" width="1440" height="900">
+<figcaption>The terminal: chart, order panel and the AI signal (demo data).</figcaption></figure>
+
+<h2 id="overview">Overview</h2>
+<div class="cards">
+  <div class="card"><b>Trade from the browser</b><span>Live prices, chart, watchlist, Buy / Sell, pending orders, TP / SL in dollars.</span></div>
+  <div class="card"><b>AI trade plan</b><span>BUY, SELL, TRAP WATCH or WAIT, with stop loss, take profit and the reason.</span></div>
+  <div class="card"><b>Your keys, your server</b><span>Each user adds their own Exness and AI keys. Saved encrypted.</span></div>
+  <div class="card"><b>Small and simple</b><span>One Docker Compose file: app, Redis and Caddy (automatic HTTPS).</span></div>
+</div>
+
+<h2 id="requirements">What you need</h2>
+<ul>
+  <li><b>A server</b>: any Linux VPS with 1 GB RAM or more (or your own PC) with
+    <a href="https://docs.docker.com/engine/install/">Docker</a> installed and ports 80 and 443 open.</li>
+  <li><b>An Exness account</b> with a fully verified profile (KYC is needed to create an API key). Demo and real accounts both work.</li>
+  <li><b>A free AI key</b> from <a href="https://console.groq.com/keys">Groq</a> or <a href="https://openrouter.ai/keys">OpenRouter</a>.</li>
+  <li>Optional: a domain name. Without one, <a href="https://sslip.io">sslip.io</a> gives your IP a free hostname.</li>
+</ul>
+
+<h2 id="install">Install (Docker)</h2>
+<ol class="steps">
+  <li>Log in to your server and get the code:
+<pre><code>git clone https://github.com/RehmanA33/trendaq.git
+cd trendaq
+cp .env.example .env</code></pre></li>
+  <li>Open <code>.env</code> and set <code>DOMAIN</code>. With a server IP of <code>203.0.113.10</code> and no domain, use
+    <code>DOMAIN=203-0-113-10.sslip.io</code>. With your own domain, point its A record to the server first.</li>
+  <li>Optional but recommended: set a fixed <code>APP_SECRET</code>:
+<pre><code>python3 -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"</code></pre>
+    Without it the app creates one on first start and keeps it in its data volume.</li>
+  <li>Start it:
+<pre><code>docker compose up -d --build</code></pre>
+    The first build takes a few minutes. Check with <code>docker compose ps</code> and <code>docker compose logs -f app</code>.</li>
+  <li>Open <code>https://&lt;your DOMAIN&gt;</code> in the browser.</li>
+</ol>
+<div class="note">To try it on your own computer, use <code>DOMAIN=localhost</code> and open <code>https://localhost</code>.
+The browser warns about Caddy's local certificate the first time; continue past it.</div>
+
+<h2 id="config">Configuration</h2>
+<p>All settings are in <code>.env</code>. After a change, run <code>docker compose up -d</code> again.</p>
+<table>
+  <tr><th>Variable</th><th>Default</th><th>Meaning</th></tr>
+  <tr><td><code>DOMAIN</code></td><td>required</td><td>Hostname Caddy serves and gets the HTTPS certificate for.</td></tr>
+  <tr><td><code>APP_SECRET</code></td><td>auto</td><td>Encrypts saved Exness secrets and AI keys. Never change it once accounts are saved, or they can no longer be read.</td></tr>
+  <tr><td><code>ALLOW_REGISTRATION</code></td><td><code>1</code></td><td>Set <code>0</code> after creating your own users so nobody else can register.</td></tr>
+  <tr><td><code>AI_WORKER_MINUTES</code></td><td><code>5</code></td><td>How often auto analysis runs.</td></tr>
+  <tr><td><code>SERVER_UTC_OFFSET</code></td><td><code>0</code></td><td>Broker server clock offset from UTC in hours. Exness uses UTC.</td></tr>
+  <tr><td><code>SESSION_DAYS</code></td><td><code>365</code></td><td>How long a login stays valid on a device.</td></tr>
+</table>
+
+<h2 id="first-login">First login</h2>
+<ol class="steps">
+  <li>On the login page click <b>Create Account</b>.</li>
+  <li>Pick a username (3+ characters) and password (6+ characters), then <b>Register &amp; Start</b>.</li>
+  <li>If this is your private server, set <code>ALLOW_REGISTRATION=0</code> in <code>.env</code> and restart.</li>
+</ol>
+<p>Each user only sees their own Exness accounts, AI key, watchlist and signals.</p>
+
+<h2 id="exness">Add an Exness account</h2>
+<h3>Create the API key on Exness</h3>
+<ol class="steps">
+  <li>Open the <a href="https://my.exness.com">Exness Personal Area</a> → Profile → <b>API management</b> → <b>New API key</b>.</li>
+  <li>Choose type <b>Trading</b> and select the trading account you want to use.</li>
+  <li>Copy the <b>API key</b> (starts with <code>exnsk-</code>) and the <b>Secret key</b>. The secret is shown only once.</li>
+  <li>The <b>Account ID</b> is the number of that trading account (also shown under <i>My accounts</i>).</li>
+</ol>
+<h3>Connect it in Trendaq</h3>
+<figure><img src="img/connect-account.png" alt="Accounts sheet with the Exness API key guide" width="1440" height="900" loading="lazy">
+<figcaption>Accounts → Connect an Exness account, with the “Where do I get a key?” guide open.</figcaption></figure>
+<ol class="steps">
+  <li>Click <b>Connect account</b>, or the account menu (top bar) → <b>Manage accounts</b>.</li>
+  <li>Fill in <b>Account ID</b>, an optional <b>Name</b> (label), <b>API key</b> and <b>Secret key</b>.</li>
+  <li>Click <b>1. Test connection</b>. You see the account name, balance, leverage and whether it is <span class="pill wait">demo</span> or <span class="pill sell">live</span>.</li>
+  <li>Click <b>2. Save &amp; connect</b>. Prices start streaming.</li>
+</ol>
+<div class="note">The <b>Advanced → Gateway host</b> field rarely needs changing. If Exness shows a different main hostname
+under <i>API management → DNS hostnames</i>, put it here.</div>
+<p>You can add several accounts and switch between them from the account menu. The circular arrow reconnects an
+account; <b>Remove</b> deletes it from Trendaq (not from Exness).</p>
+
+<h2 id="ai-key">AI key and model</h2>
+<ol class="steps">
+  <li>Open the user menu (top right) → <b>Settings</b> → <b>AI Model</b>.</li>
+  <li>Paste a Groq key (<code>gsk_…</code>) or an OpenRouter key (<code>sk-or-v1-…</code>) and click <b>Save</b>.
+    A tick with the provider and remaining limits confirms the key works.</li>
+  <li><b>Model type</b>: <i>Free</i> or <i>Paid</i> (paid needs OpenRouter credit). Only models that can read a chart image are listed.</li>
+  <li><b>Model</b>: leave <i>Auto</i> to use the best free model, or pick one. With <i>Free</i>, the switch
+    “If busy, try the next free model automatically” falls back to another free model.</li>
+</ol>
+<div class="note">Groq's free tier allows a large number of requests per day, which is enough for manual use and auto analysis of a small watchlist.</div>
+
+<h2 id="terminal">The terminal</h2>
+<table>
+  <tr><th>Area</th><th>What it shows</th></tr>
+  <tr><td>Top bar</td><td>Live dot (green = connected), symbol search, Balance, Equity, Floating P/L, Free margin, account menu, user menu.</td></tr>
+  <tr><td>Watchlist strip</td><td>Your symbols with live bid and change. Click one to open it.</td></tr>
+  <tr><td>Chart</td><td>Candles on 5 min to 1 day. A small gold dot marks the timeframe used by the analysis.</td></tr>
+  <tr><td>Order panel</td><td>Market or Limit, lot size, Take profit $ and Stop loss $, Buy and Sell buttons.</td></tr>
+  <tr><td>Dock</td><td>Trade, Positions and History tabs.</td></tr>
+  <tr><td>AI panel</td><td>Analysis of the open symbol (see below).</td></tr>
+</table>
+<p>Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to search any symbol the account offers (for example XAUUSD, EURUSD, BTCUSD) and add it to the watchlist.</p>
+
+<h2 id="orders">Placing orders</h2>
+<ul>
+  <li><b>Market</b>: choose the lot size, optionally Take profit and Stop loss in <b>dollars</b>, then press <span class="pill buy">Buy</span> or <span class="pill sell">Sell</span>.</li>
+  <li><b>Limit</b>: enter the price. Below the market you get Buy limit / Sell stop, above it Buy stop / Sell limit. The order opens when price gets there.</li>
+  <li>TP / SL in dollars means profit or loss of the whole position. Trendaq converts them to prices and re-anchors them to the real fill price after the order opens. The small grey number shows the distance in price.</li>
+  <li>Free margin is checked before the order is sent; Exness error messages are shown in plain words.</li>
+</ul>
+
+<h2 id="positions">Positions and history</h2>
+<ul>
+  <li><b>Positions</b>: open trades with entry, live price, TP, SL and floating P/L. The pencil edits TP / SL; the × closes the trade. Pending orders appear here too and can be cancelled.</li>
+  <li><b>History</b>: closed trades with their result.</li>
+</ul>
+
+<h2 id="ai-panel">AI analysis panel</h2>
+<p>Pick the <b>timeframe</b> and the <b>$ target</b> (at 0.01 lot) at the top of the panel, then press the refresh button for a new analysis.</p>
+<h3>How the AI decides</h3>
+<ol class="steps">
+  <li>Code collects the facts: trend and dealing range on every higher timeframe, liquidity sweeps, CHoCH / BOS,
+    fair value gaps and order blocks, where price is in today's range, the economic calendar and news, and a chart image.</li>
+  <li>One AI call reads them step by step (timeframes → trend or range → bias and draw on liquidity → obstacles → news → entry) and gives one answer:
+    <span class="pill buy">BUY</span> / <span class="pill sell">SELL</span> (market or pending), <span class="pill wait">TRAP WATCH</span> or <span class="pill wait">WAIT</span>.</li>
+  <li>Hard rules in code: no new trade when a high-impact event is within 30 minutes, SL and TP must be on the correct side, and risk : reward at least 1 : 1.</li>
+  <li>The answer is reused while the market is unchanged (same candle, no news released, price close by), which saves AI requests.</li>
+</ol>
+<h3>Tabs</h3>
+<div class="shots">
+<figure><img src="img/ai-market.png" alt="Market tab" width="1440" height="900" loading="lazy"><figcaption>Market tab</figcaption></figure>
+<figure><img src="img/ai-setup.png" alt="Setup tab" width="1440" height="900" loading="lazy"><figcaption>Setup tab</figcaption></figure>
+</div>
+<table>
+  <tr><th>Tab</th><th>Content</th></tr>
+  <tr><td><b>Signal</b></td><td>The call, bias, structure, news state, the trade plan (entry, SL, TP, R:R) and a button that fills the order panel from the plan. Your open trades on the symbol are listed too.</td></tr>
+  <tr><td><b>Today</b></td><td>Today's latest signal and its status: waiting, running, TP hit, SL hit or replaced.</td></tr>
+  <tr><td><b>Market</b></td><td>Where price is today, the next 24 hours of events, yesterday's report.</td></tr>
+  <tr><td><b>Setup</b></td><td>The SMC details: draw on liquidity, sweep + displacement, trend per timeframe, the AI review.</td></tr>
+  <tr><td><b>Ask AI</b></td><td>Ask a free question about the current symbol and analysis.</td></tr>
+</table>
+
+<h2 id="auto">Auto analysis</h2>
+<p>In <i>Settings → AI Model</i>, <b>Start Model</b> analyses every symbol in your watchlist every <code>AI_WORKER_MINUTES</code>
+minutes on your own key; <b>End Model</b> stops it. The panel shows the last round and the estimated requests per day
+(one request per symbol per round). Results appear in the <b>Today</b> tab.</p>
+
+<h2 id="update">Update and backup</h2>
+<pre><code>cd trendaq
+git pull
+docker compose up -d --build</code></pre>
+<p>All data (users, accounts, settings, signals and the auto-created secret key) is in the <code>app_data</code> Docker volume. To back it up:</p>
+<pre><code>docker compose cp app:/data ./trendaq-backup</code></pre>
+<div class="note warn">Keep <code>APP_SECRET</code> (or <code>data/secret.key</code>) with the backup. Without it, saved API secrets cannot be decrypted.</div>
+
+<h2 id="dev">Local development</h2>
+<p>Requirements: Python 3.12+ and Node.js 22+. Redis is optional.</p>
+<pre><code># backend on http://127.0.0.1:8000
+cd backend
+python -m venv .venv
+.venv/bin/pip install -r requirements.txt        # Windows: .venv\Scripts\pip
+.venv/bin/python -m uvicorn app.main:app --reload --port 8000
+
+# frontend on http://localhost:5173 (proxies /api to the backend)
+cd frontend
+npm ci
+npm run dev</code></pre>
+<p>Tests: <code>cd backend &amp;&amp; python -m unittest discover tests</code>. Pull requests are welcome on
+<a href="https://github.com/RehmanA33/trendaq">GitHub</a>.</p>
+
+<h2 id="faq">FAQ and troubleshooting</h2>
+<details><summary>Do I need MetaTrader 5?</summary><p>No. Trendaq talks to the Exness Trader API directly.</p></details>
+<details><summary>Does it work with other brokers?</summary><p>Not yet; only Exness through its Trader API. The broker code is in <code>backend/app/exness/</code> if you want to add another.</p></details>
+<details><summary>“Test connection” fails</summary><p>Check the Account ID belongs to the account the key was created for, the key type is <i>Trading</i>, and the secret was copied in full (it is long). If Exness lists a different gateway hostname, set it under <b>Advanced</b>.</p></details>
+<details><summary>Prices show but orders are refused</summary><p>Trading may be disabled for that account in Exness, or the key is read-only. The connection test shows a red note in that case.</p></details>
+<details><summary>“Account ki saved key parhi nahi ja saki”</summary><p><code>APP_SECRET</code> changed after the account was saved. Restore the old value, or remove the account and add it again.</p></details>
+<details><summary>The AI says the daily limit is reached</summary><p>The free limit of your AI key is used up. It resets at 00:00 UTC, or switch to another key or a paid model.</p></details>
+<details><summary>Caddy does not get a certificate</summary><p>Make sure <code>DOMAIN</code> points to the server IP and ports 80 and 443 are open in the firewall / cloud security group. See <code>docker compose logs caddy</code>.</p></details>
+<details><summary>Can I run it without Docker?</summary><p>Yes: build the frontend (<code>npm run build</code>), then run uvicorn from <code>backend</code> behind any HTTPS reverse proxy. Set <code>COOKIE_SECURE=1</code> when served over HTTPS.</p></details>
+
+<h2 id="disclaimer">Disclaimer</h2>
+<div class="note danger">Trendaq is a tool, not financial advice. Trading forex, gold and CFDs carries a high risk of
+losing money, and AI answers can be wrong. Test on a demo account first and use it at your own risk. Trendaq is not
+affiliated with or endorsed by Exness, Groq or OpenRouter.</div>
+
+<footer>Trendaq is released under the <a href="https://github.com/RehmanA33/trendaq/blob/main/LICENSE">MIT License</a>.
+Issues and ideas: <a href="https://github.com/RehmanA33/trendaq/issues">GitHub Issues</a>.</footer>
+</main>
+</div>
+</body>
+</html>
