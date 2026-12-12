@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 const backend = process.env.BACKEND_URL ?? "http://127.0.0.1:8000";
 
 export default defineConfig({
-  // "/" normally; the public demo build sets VITE_BASE (e.g. /trendaq/demo/)
+  // "/" normally; the public demo build sets VITE_BASE (e.g. /ai-trading-terminal/demo/)
   base: process.env.VITE_BASE ?? "/",
   plugins: [react(), tailwindcss()],
   server: {

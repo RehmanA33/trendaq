@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: User manual
-    url: https://rehmana33.github.io/trendaq/
+    url: https://rehmana33.github.io/ai-trading-terminal/
     about: Install, setup and FAQ
   - name: Report a security problem
-    url: https://github.com/RehmanA33/trendaq/security/advisories/new
+    url: https://github.com/RehmanA33/ai-trading-terminal/security/advisories/new
     about: Please report security issues privately

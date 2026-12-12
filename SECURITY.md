@@ -5,7 +5,7 @@
 Please **do not open a public issue** for security problems.
 
 Report it privately through GitHub:
-[Security → Report a vulnerability](https://github.com/RehmanA33/trendaq/security/advisories/new).
+[Security → Report a vulnerability](https://github.com/RehmanA33/ai-trading-terminal/security/advisories/new).
 
 Include what is affected, how to reproduce it, and the impact. You will get a reply as soon as possible, and a fix
 will be released before details are made public.
