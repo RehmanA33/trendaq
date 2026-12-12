@@ -4,13 +4,13 @@ Thanks for helping! Bug reports, ideas, docs fixes and code are all welcome.
 
 ## Reporting a bug or asking for a feature
 
-1. Search the [issues](https://github.com/RehmanA33/trendaq/issues) first, it may already be there.
+1. Search the [issues](https://github.com/RehmanA33/ai-trading-terminal/issues) first, it may already be there.
 2. Open a **New issue** and pick *Bug report* or *Feature request*.
 3. For bugs, include what you did, what you expected, what happened, and the logs
    (`docker compose logs app --tail 100`).
 
 **Never post API keys, secret keys, passwords or account numbers** in an issue, a log or a screenshot.
-Security problems go to a private [security advisory](https://github.com/RehmanA33/trendaq/security/advisories/new)
+Security problems go to a private [security advisory](https://github.com/RehmanA33/ai-trading-terminal/security/advisories/new)
 (see [SECURITY.md](SECURITY.md)).
 
 ## Sending code (pull request)

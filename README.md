@@ -13,11 +13,11 @@ for any symbol, based on ICT / Smart Money Concepts, using your own free Groq or
 trend, structure, liquidity, news and the economic calendar in one place. Trendaq does the reading, you make the call.
 It is not for beginners looking for a "buy / sell button" or guaranteed profit.
 
-[![CI](https://github.com/RehmanA33/trendaq/actions/workflows/ci.yml/badge.svg)](https://github.com/RehmanA33/trendaq/actions/workflows/ci.yml)
+[![CI](https://github.com/RehmanA33/ai-trading-terminal/actions/workflows/ci.yml/badge.svg)](https://github.com/RehmanA33/ai-trading-terminal/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-▶️ **Live demo (sample data, no sign-up):** https://rehmana33.github.io/trendaq/demo/<br>
-📖 **User manual:** https://rehmana33.github.io/trendaq/
+▶️ **Live demo (sample data, no sign-up):** https://rehmana33.github.io/ai-trading-terminal/demo/<br>
+📖 **User manual:** https://rehmana33.github.io/ai-trading-terminal/
 
 ![Trendaq terminal with the AI signal panel](docs/img/terminal.png)
 
@@ -67,8 +67,8 @@ Browser ──HTTPS──> Caddy ──> app (FastAPI + built React) ──signe
 You need a Linux server (or your PC) with [Docker](https://docs.docker.com/engine/install/) and ports 80 / 443 open.
 
 ```bash
-git clone https://github.com/RehmanA33/trendaq.git
-cd trendaq
+git clone https://github.com/RehmanA33/ai-trading-terminal.git
+cd ai-trading-terminal
 cp .env.example .env      # then edit DOMAIN (and APP_SECRET)
 docker compose up -d --build
 ```
@@ -104,7 +104,7 @@ Update later with `git pull && docker compose up -d --build`. Data lives in the 
 2. **AI key** (free): [Groq](https://console.groq.com/keys) (`gsk_…`) or [OpenRouter](https://openrouter.ai/keys)
    (`sk-or-v1-…`). Paste it in *Settings → AI Model*.
 
-Step-by-step screens are in the [user manual](https://rehmana33.github.io/trendaq/).
+Step-by-step screens are in the [user manual](https://rehmana33.github.io/ai-trading-terminal/).
 
 ## Local development
 
@@ -154,7 +154,7 @@ cd frontend && npx tsc --noEmit && npm run build
 - Run it behind HTTPS (the Docker setup does this with Caddy).
 
 Found a security problem? Please open a private
-[security advisory](https://github.com/RehmanA33/trendaq/security/advisories/new) instead of a public issue.
+[security advisory](https://github.com/RehmanA33/ai-trading-terminal/security/advisories/new) instead of a public issue.
 
 ## Contributing
 

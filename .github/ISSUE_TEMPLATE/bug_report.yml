@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Thanks for reporting! **Never paste API keys, secret keys, passwords or account numbers here.**
-        Security problems: use a private [security advisory](https://github.com/RehmanA33/trendaq/security/advisories/new) instead.
+        Security problems: use a private [security advisory](https://github.com/RehmanA33/ai-trading-terminal/security/advisories/new) instead.
   - type: textarea
     id: what
     attributes:

@@ -98,7 +98,7 @@
     <li><a href="#disclaimer">Disclaimer</a></li>
   </ol>
   <a class="gh" href="demo/">▶ Live demo</a>
-  <a class="gh" href="https://github.com/RehmanA33/trendaq">★ GitHub repository</a>
+  <a class="gh" href="https://github.com/RehmanA33/ai-trading-terminal">★ GitHub repository</a>
 </nav>
 
 <main id="top">
@@ -115,7 +115,7 @@ It is not for beginners looking for a "buy / sell button" or guaranteed profit.<
 <div class="buttons">
   <a class="btn primary" href="demo/">Try the live demo</a>
   <a class="btn" href="#install">Install it</a>
-  <a class="btn" href="https://github.com/RehmanA33/trendaq">View on GitHub</a>
+  <a class="btn" href="https://github.com/RehmanA33/ai-trading-terminal">View on GitHub</a>
 </div>
 <figure><img src="img/terminal.png" alt="Trendaq terminal with chart, order panel and AI signal" width="1440" height="900">
 <figcaption>The terminal: chart, order panel and the AI signal (demo data).</figcaption></figure>
@@ -140,8 +140,8 @@ It is not for beginners looking for a "buy / sell button" or guaranteed profit.<
 <h2 id="install">Install (Docker)</h2>
 <ol class="steps">
   <li>Log in to your server and get the code:
-<pre><code>git clone https://github.com/RehmanA33/trendaq.git
-cd trendaq
+<pre><code>git clone https://github.com/RehmanA33/ai-trading-terminal.git
+cd ai-trading-terminal
 cp .env.example .env</code></pre></li>
   <li>Open <code>.env</code> and set <code>DOMAIN</code>. With a server IP of <code>203.0.113.10</code> and no domain, use
     <code>DOMAIN=203-0-113-10.sslip.io</code>. With your own domain, point its A record to the server first.</li>
@@ -266,7 +266,7 @@ minutes on your own key; <b>End Model</b> stops it. The panel shows the last rou
 (one request per symbol per round). Results appear in the <b>Today</b> tab.</p>
 
 <h2 id="update">Update and backup</h2>
-<pre><code>cd trendaq
+<pre><code>cd ai-trading-terminal
 git pull
 docker compose up -d --build</code></pre>
 <p>All data (users, accounts, settings, signals and the auto-created secret key) is in the <code>app_data</code> Docker volume. To back it up:</p>
@@ -286,7 +286,7 @@ cd frontend
 npm ci
 npm run dev</code></pre>
 <p>Tests: <code>cd backend &amp;&amp; python -m unittest discover tests</code>. Pull requests are welcome on
-<a href="https://github.com/RehmanA33/trendaq">GitHub</a>.</p>
+<a href="https://github.com/RehmanA33/ai-trading-terminal">GitHub</a>.</p>
 
 <h2 id="faq">FAQ and troubleshooting</h2>
 <details><summary>Do I need MetaTrader 5?</summary><p>No. Trendaq talks to the Exness Trader API directly.</p></details>
@@ -305,8 +305,8 @@ place every order. Trading forex, gold and CFDs carries a high risk of losing mo
 results do not guarantee future results. Test on a demo account first and use it at your own risk. Trendaq is not
 affiliated with or endorsed by Exness, Groq or OpenRouter.</div>
 
-<footer>Trendaq is released under the <a href="https://github.com/RehmanA33/trendaq/blob/main/LICENSE">MIT License</a>.
-Issues and ideas: <a href="https://github.com/RehmanA33/trendaq/issues">GitHub Issues</a>.</footer>
+<footer>Trendaq is released under the <a href="https://github.com/RehmanA33/ai-trading-terminal/blob/main/LICENSE">MIT License</a>.
+Issues and ideas: <a href="https://github.com/RehmanA33/ai-trading-terminal/issues">GitHub Issues</a>.</footer>
 </main>
 </div>
 </body>

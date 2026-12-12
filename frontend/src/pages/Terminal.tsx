@@ -89,7 +89,7 @@ export default function Terminal() {
         <div className="flex shrink-0 flex-wrap items-center justify-center gap-x-2 border-b border-line bg-accent-soft px-4 py-1.5 text-center text-xs">
           <span className="font-medium">Live demo with sample data</span>
           <span className="text-muted">· no real trades, prices are simulated ·</span>
-          <a href="https://github.com/RehmanA33/trendaq#quick-start-docker" className="font-medium text-accent hover:underline">Get Trendaq on GitHub →</a>
+          <a href="https://github.com/RehmanA33/ai-trading-terminal#quick-start-docker" className="font-medium text-accent hover:underline">Get Trendaq on GitHub →</a>
         </div>
       )}
       <TopBar onManage={() => setAccSheet(true)} onSettings={() => setSettings(true)} onSearch={() => setPalette(true)} />
